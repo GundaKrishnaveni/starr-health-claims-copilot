@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starr Health Claims Copilot — Officer Workbench</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <div class="brand-title">Starr Claims Copilot</div>
+          <div class="brand-sub">Rules v2026-v1 / v2027-v2</div>
+        </div>
+      </div>
+
+      <button class="nav-item active" data-view="queue">
+        <span>Claims Queue</span>
+        <span class="nav-badge" id="nav-queue-count">0</span>
+      </button>
+      <button class="nav-item" data-view="evals">
+        <span>Evals &amp; Accuracy</span>
+      </button>
+      <button class="nav-item" data-view="audit">
+        <span>Audit Trail</span>
+      </button>
+
+      <div class="sidebar-footer">
+        <div class="region-pill"><span class="dot"></span> India Residency · Local OCR</div>
+        <div style="margin-bottom:8px;font-size:11px;color:#94a3b8">Cut-off: <strong style="color:#e2e8f0">1 Jan 2027</strong> (M7 live)</div>
+        <div class="user-box" id="user-box">
+          <div>
+            <div class="user-name" id="user-name">Viewing as Guest</div>
+            <div class="user-role" id="user-role">Sign in to decide/override</div>
+          </div>
+          <button class="btn btn-sm btn-ghost" id="auth-btn">Sign in</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Claims Adjudication Queue</h1>
+          <div class="topbar-sub" id="page-sub">Deterministic rules engine · Source-linked OCR · Fraud signals · Legacy SOAP Core</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn hidden" id="back-to-queue-btn">← Back to Queue</button>
+          <button class="btn" id="load-sample-btn">Load Sample Claims</button>
+          <button class="btn btn-primary" id="open-upload-btn">+ Upload Claim</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- QUEUE VIEW -->
+        <section id="view-queue">
+          <div class="kpi-grid" id="kpi-grid"></div>
+
+          <div class="card">
+            <div class="toolbar">
+              <input type="text" class="search-input" id="queue-search" placeholder="Search claim ID, patient, policy, diagnosis..." />
+              <button class="chip active" data-filter="all">All</button>
+              <button class="chip" data-filter="daycare">Day-care (v2)</button>
+              <button class="chip" data-filter="v2">2027-v2</button>
+              <button class="chip" data-filter="fraud">Fraud Flagged</button>
+              <button class="chip" data-filter="approve">Approve</button>
+              <button class="chip" data-filter="partial">Partial</button>
+              <button class="chip" data-filter="query">Query</button>
+              <button class="chip" data-filter="reject">Reject</button>
+              <button class="btn btn-sm" id="refresh-queue-btn" style="margin-left:auto">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Claim ID</th>
+                    <th>Patient / Diagnosis</th>
+                    <th>Policy</th>
+                    <th>Type</th>
+                    <th>Rules Ver.</th>
+                    <th>Network</th>
+                    <th>Decision</th>
+                    <th class="num">Billed</th>
+                    <th class="num">Payable</th>
+                    <th>Flags</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="queue-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLAIM DETAIL WORKBENCH -->
+        <section id="view-detail" class="hidden"></section>
+
+        <!-- EVALS VIEW -->
+        <section id="view-evals" class="hidden"></section>
+
+        <!-- GLOBAL AUDIT VIEW -->
+        <section id="view-audit" class="hidden"></section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-backdrop hidden" id="login-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <strong>Officer Workbench Sign In</strong>
+        <button class="btn btn-sm" id="close-login-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="login-form">
+          <div class="form-field">
+            <label>Username</label>
+            <input type="text" id="login-username" required placeholder="officer" />
+          </div>
+          <div class="form-field">
+            <label>Password</label>
+            <input type="password" id="login-password" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Sign in</button>
+        </form>
+        <div style="margin-top:14px;font-size:11.5px;color:#64748b;font-weight:600">Quick-fill demo logins:</div>
+        <div class="demo-creds">
+          <button class="demo-cred-btn" data-u="officer" data-p="starr-officer-2026"><strong>officer</strong><br/>Claims Officer</button>
+          <button class="demo-cred-btn" data-u="senior" data-p="starr-senior-2026"><strong>senior</strong><br/>Senior Officer</button>
+          <button class="demo-cred-btn" data-u="admin" data-p="starr-admin-2026"><strong>admin</strong><br/>Ops Admin</button>
+          <button class="demo-cred-btn" data-u="auditor" data-p="starr-audit-2026"><strong>auditor</strong><br/>IRDAI Auditor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div class="modal-backdrop hidden" id="upload-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <strong>Upload New Claim Documents</strong>
+        <button class="btn btn-sm" id="close-upload-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="upload-form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Claim ID (optional)</label>
+              <input type="text" id="up-claim-id" placeholder="Auto-generated" />
+            </div>
+            <div class="form-field">
+              <label>Policy Number</label>
+              <input type="text" id="up-policy-no" placeholder="e.g. STH2400074" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Hospital Network Status (M7 2027-v2 rule)</label>
+            <select id="up-network">
+              <option value="unknown">Unknown (officer sets in workbench)</option>
+              <option value="true">Network Hospital (0% network co-pay)</option>
+              <option value="false">Non-Network Hospital (+15% co-pay, max 30%)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Claim Files (PDF / JPG / PNG — multi-file)</label>
+            <input type="file" id="up-files" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Queue for OCR &amp; Adjudication</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

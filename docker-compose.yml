@@ -1,0 +1,25 @@
+services:
+  copilot:
+    build: .
+    container_name: starr-claims-copilot
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      - DATA_DIR=/app/runtime_data
+      - ENABLE_EVAL_HOOK=true
+      - LOCAL_ONLY_PROCESSING=true
+      - OCR_LANG=eng+hin
+      - DATA_REGION=ap-south-1 (India)
+    volumes:
+      - starr_runtime:/app/runtime_data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  starr_runtime:

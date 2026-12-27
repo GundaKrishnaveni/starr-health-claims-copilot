@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: starr-claims-copilot
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENABLE_EVAL_HOOK
+        value: "true"
+      - key: LOCAL_ONLY_PROCESSING
+        value: "true"
+      - key: OCR_LANG
+        value: "eng+hin"
+      - key: TESSERACT_CMD
+        value: "tesseract"
+      - key: DATA_REGION
+        value: "ap-south-1 (India)"
+      - key: SOAP_URL
+        value: "https://d1zpa9eaxy19y4.cloudfront.net/core"
+      - key: SOAP_NAMESPACE
+        value: "http://starrhealth.example/core/v1"
+      - key: SOAP_USERNAME
+        value: "sandbox"
+      - key: SOAP_PASSWORD
+        value: "starr-sandbox"
+      - key: MOCK_SOAP
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true

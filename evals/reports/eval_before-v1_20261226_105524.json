@@ -1,0 +1,1058 @@
+{
+  "label": "before-v1",
+  "timestamp": "2026-12-26T10:55:24.898063+00:00",
+  "rules_mode": "2026-v1 (baseline)",
+  "gold_summary": {
+    "total_claims": 20,
+    "decision_accuracy_pct": 95.0,
+    "payable_exact_pct": 100.0,
+    "payable_within_1pct": 100.0,
+    "payable_mae_inr": 0.1,
+    "macro_field_f1_pct": 98.0,
+    "field_f1_pct": {
+      "patient_name": 100.0,
+      "admission_date": 100.0,
+      "discharge_date": 95.0,
+      "diagnosis": 100.0,
+      "total_billed": 95.0
+    },
+    "avg_latency_ms": {
+      "ocr_extract": 1259,
+      "soap_policy": 5,
+      "rules_fraud": 9
+    },
+    "cost_per_claim_inr": 0.0
+  },
+  "m7_summary": {
+    "total_cases": 6,
+    "passed": 1,
+    "payable_mae_inr": 6250.0,
+    "payable_exact_pct": 33.3,
+    "decision_accuracy_pct": 100.0,
+    "claim_type_accuracy_pct": 50.0,
+    "version_accuracy_pct": 16.7
+  },
+  "gold_results": [
+    {
+      "claim_id": "CLM001",
+      "plan": "SMART",
+      "expected_decision": "approve",
+      "pred_decision": "approve",
+      "expected_payable": 51300,
+      "pred_payable": 51300,
+      "abs_error": 0,
+      "fraud_flags": [],
+      "clauses": [
+        "5.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Geeta Menon",
+          "gold": "Geeta Menon",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-11-21",
+          "gold": "2026-11-21",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-11-27",
+          "gold": "2026-11-27",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Dengue fever",
+          "gold": "Dengue fever",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 51950.0,
+          "gold": 51950,
+          "ok": true
+        }
+      },
+      "ocr_ms": 1394,
+      "soap_ms": 4,
+      "rules_ms": 8
+    },
+    {
+      "claim_id": "CLM002",
+      "plan": "SMART",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 29900,
+      "pred_payable": 29900,
+      "abs_error": 0,
+      "fraud_flags": [],
+      "clauses": [
+        "5.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Dinesh Naidu",
+          "gold": "Dinesh Naidu",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-10-02",
+          "gold": "2026-10-02",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-10-04",
+          "gold": "2026-10-04",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Pneumonia",
+          "gold": "Pneumonia",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 32900.0,
+          "gold": 32900,
+          "ok": true
+        }
+      },
+      "ocr_ms": 1595,
+      "soap_ms": 13,
+      "rules_ms": 6
+    },
+    {
+      "claim_id": "CLM003",
+      "plan": "SMART",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 83767,
+      "pred_payable": 83767,
+      "abs_error": 0,
+      "fraud_flags": [],
+      "clauses": [
+        "4.1",
+        "4.2",
+        "5.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Venkat Pillai",
+          "gold": "Venkat Pillai",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-11-21",
+          "gold": "2026-11-21",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-11-27",
+          "gold": "2026-11-27",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Dengue fever",
+          "gold": "Dengue fever",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 139300.0,
+          "gold": 139300,
+          "ok": true
+        }
+      },
+      "ocr_ms": 1491,
+      "soap_ms": 5,
+      "rules_ms": 6
+    },
+    {
+      "claim_id": "CLM004",
+      "plan": "FAMILY",
+      "expected_decision": "approve",
+      "pred_decision": "approve",
+      "expected_payable": 35700,
+      "pred_payable": 35700,
+      "abs_error": 0,
+      "fraud_flags": [],
+      "clauses": [
+        "5.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Lalitha Bhatt",
+          "gold": "Lalitha Bhatt",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-10-04",
+          "gold": "2026-10-04",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-10-07",
+          "gold": "2026-10-07",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Typhoid fever",
+          "gold": "Typhoid fever",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 35950.0,
+          "gold": 35950,
+          "ok": true
+        }
+      },
+      "ocr_ms": 1023,
+      "soap_ms": 5,
+      "rules_ms": 6
+    },
+    {
+      "claim_id": "CLM005",
+      "plan": "FAMILY",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 33733,
+      "pred_payable": 33733,
+      "abs_error": 0,
+      "fraud_flags": [],
+      "clauses": [
+        "4.1",
+        "4.2",
+        "5.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Mohan Joshi",
+          "gold": "Mohan Joshi",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-10-04",
+          "gold": "2026-10-04",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-10-07",
+          "gold": "2026-10-07",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Pneumonia (j18.9)",
+          "gold": "Pneumonia",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 53200.0,
+          "gold": 53200,
+          "ok": true
+        }
+      },
+      "ocr_ms": 943,
+      "soap_ms": 6,
+      "rules_ms": 56
+    },
+    {
+      "claim_id": "CLM006",
+      "plan": "FAMILY",
+      "expected_decision": "approve",
+      "pred_decision": "approve",
+      "expected_payable": 84400,
+      "pred_payable": 84400,
+      "abs_error": 0,
+      "fraud_flags": [],
+      "clauses": [
+        "5.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Anita lyer",
+          "gold": "Anita Iyer",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-11-05",
+          "gold": "2026-11-05",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-11-07",
+          "gold": "2026-11-07",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Acute appendicitis",
+          "gold": "Acute appendicitis",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 85600.0,
+          "gold": 85600,
+          "ok": true
+        }
+      },
+      "ocr_ms": 1375,
+      "soap_ms": 7,
+      "rules_ms": 20
+    },
+    {
+      "claim_id": "CLM007",
+      "plan": "FAMILY",
+      "expected_decision": "approve",
+      "pred_decision": "approve",
+      "expected_payable": 83900,
+      "pred_payable": 83900,
+      "abs_error": 0,
+      "fraud_flags": [],
+      "clauses": [
+        "5.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Naveen lyer",
+          "gold": "Naveen Iyer",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-10-14",
+          "gold": "2026-10-14",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-10-20",
+          "gold": "2026-10-20",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Pneumonia",
+          "gold": "Pneumonia",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 84900.0,
+          "gold": 84900,
+          "ok": true
+        }
+      },
+      "ocr_ms": 1458,
+      "soap_ms": 6,
+      "rules_ms": 6
+    },
+    {
+      "claim_id": "CLM008",
+      "plan": "SMART",
+      "expected_decision": "query",
+      "pred_decision": "query",
+      "expected_payable": 43743,
+      "pred_payable": 43743,
+      "abs_error": 0,
+      "fraud_flags": [
+        "total_mismatch"
+      ],
+      "clauses": [
+        "4.1",
+        "4.2",
+        "5.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Arvind Rao",
+          "gold": "Arvind Rao",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-11-17",
+          "gold": "2026-11-17",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-11-22",
+          "gold": "2026-11-22",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Dengue fever",
+          "gold": "Dengue fever",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 97250.0,
+          "gold": 57250,
+          "ok": false
+        }
+      },
+      "ocr_ms": 1036,
+      "soap_ms": 4,
+      "rules_ms": 4
+    },
+    {
+      "claim_id": "CLM009",
+      "plan": "SENIOR",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 100080,
+      "pred_payable": 100080,
+      "abs_error": 0,
+      "fraud_flags": [],
+      "clauses": [
+        "5.1",
+        "6.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Arvind Chauhan",
+          "gold": "Arvind Chauhan",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-10-22",
+          "gold": "2026-10-22",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-10-28",
+          "gold": "2026-10-28",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Fracture of radius ($52.5)",
+          "gold": "Fracture of radius",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 125700.0,
+          "gold": 125700,
+          "ok": true
+        }
+      },
+      "ocr_ms": 1382,
+      "soap_ms": 5,
+      "rules_ms": 6
+    },
+    {
+      "claim_id": "CLM010",
+      "plan": "FAMILY",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 44145,
+      "pred_payable": 44144,
+      "abs_error": 1,
+      "fraud_flags": [],
+      "clauses": [
+        "4.1",
+        "4.2",
+        "5.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Anita Das",
+          "gold": "Anita Das",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-10-14",
+          "gold": "2026-10-14",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-10-18",
+          "gold": "2026-10-18",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Typhoid fever",
+          "gold": "Typhoid fever",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 68100.0,
+          "gold": 68100,
+          "ok": true
+        }
+      },
+      "ocr_ms": 812,
+      "soap_ms": 4,
+      "rules_ms": 5
+    },
+    {
+      "claim_id": "CLM011",
+      "plan": "SMART",
+      "expected_decision": "approve",
+      "pred_decision": "approve",
+      "expected_payable": 114500,
+      "pred_payable": 114500,
+      "abs_error": 0,
+      "fraud_flags": [],
+      "clauses": [
+        "5.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Shobha Kulkarni",
+          "gold": "Shobha Kulkarni",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-10-25",
+          "gold": "2026-10-25",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-10-28",
+          "gold": "2026-10-28",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Acute appendicitis",
+          "gold": "Acute appendicitis",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 114750.0,
+          "gold": 114750,
+          "ok": true
+        }
+      },
+      "ocr_ms": 1385,
+      "soap_ms": 4,
+      "rules_ms": 4
+    },
+    {
+      "claim_id": "CLM012",
+      "plan": "SMART",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 40000,
+      "pred_payable": 40000,
+      "abs_error": 0,
+      "fraud_flags": [],
+      "clauses": [
+        "4.3",
+        "5.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Prakash Bhatt",
+          "gold": "Prakash Bhatt",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-10-08",
+          "gold": "2026-10-08",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-10-09",
+          "gold": "2026-10-09",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Cataracti",
+          "gold": "Cataract",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 107800.0,
+          "gold": 107800,
+          "ok": true
+        }
+      },
+      "ocr_ms": 1212,
+      "soap_ms": 4,
+      "rules_ms": 5
+    },
+    {
+      "claim_id": "CLM013",
+      "plan": "SENIOR",
+      "expected_decision": "partial",
+      "pred_decision": "query",
+      "expected_payable": 24000,
+      "pred_payable": 24000,
+      "abs_error": 0,
+      "fraud_flags": [
+        "total_mismatch"
+      ],
+      "clauses": [
+        "4.3",
+        "5.1",
+        "6.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Naveen Joshi",
+          "gold": "Naveen Joshi",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-11-15",
+          "gold": "2026-11-15",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-11-16",
+          "gold": "2026-11-16",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Cataract",
+          "gold": "Cataract",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 84500.0,
+          "gold": 84500,
+          "ok": true
+        }
+      },
+      "ocr_ms": 1416,
+      "soap_ms": 7,
+      "rules_ms": 7
+    },
+    {
+      "claim_id": "CLM014",
+      "plan": "SENIOR",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 56080,
+      "pred_payable": 56080,
+      "abs_error": 0,
+      "fraud_flags": [],
+      "clauses": [
+        "5.1",
+        "6.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Geeta Saxena",
+          "gold": "Geeta Saxena",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-11-21",
+          "gold": "2026-11-21",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-11-27",
+          "gold": "2026-11-27",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Pneumonia (j18.9)",
+          "gold": "Pneumonia",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 70500.0,
+          "gold": 70500,
+          "ok": true
+        }
+      },
+      "ocr_ms": 1085,
+      "soap_ms": 5,
+      "rules_ms": 7
+    },
+    {
+      "claim_id": "CLM015",
+      "plan": "SMART",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 59845,
+      "pred_payable": 59844,
+      "abs_error": 1,
+      "fraud_flags": [],
+      "clauses": [
+        "4.1",
+        "4.2",
+        "5.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Kavita Saxena",
+          "gold": "Kavita Saxena",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-11-24",
+          "gold": "2026-11-24",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-11-28",
+          "gold": "2026-11-28",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Dengue fever",
+          "gold": "Dengue fever",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 97000.0,
+          "gold": 97000,
+          "ok": true
+        }
+      },
+      "ocr_ms": 1437,
+      "soap_ms": 12,
+      "rules_ms": 12
+    },
+    {
+      "claim_id": "CLM016",
+      "plan": "SMART",
+      "expected_decision": "query",
+      "pred_decision": "query",
+      "expected_payable": 40000,
+      "pred_payable": 40000,
+      "abs_error": 0,
+      "fraud_flags": [
+        "impossible_dates"
+      ],
+      "clauses": [
+        "4.1",
+        "4.2",
+        "4.3",
+        "5.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Anita Bhatt",
+          "gold": "Anita Bhatt",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-10-16",
+          "gold": "2026-10-16",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-10-14",
+          "gold": "2026-10-17",
+          "ok": false
+        },
+        "diagnosis": {
+          "pred": "Cataract",
+          "gold": "Cataract",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 139250.0,
+          "gold": 139250,
+          "ok": true
+        }
+      },
+      "ocr_ms": 1072,
+      "soap_ms": 6,
+      "rules_ms": 6
+    },
+    {
+      "claim_id": "CLM017",
+      "plan": "SMART",
+      "expected_decision": "approve",
+      "pred_decision": "approve",
+      "expected_payable": 131400,
+      "pred_payable": 131400,
+      "abs_error": 0,
+      "fraud_flags": [],
+      "clauses": [
+        "5.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Prakash Saxena",
+          "gold": "Prakash Saxena",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-10-31",
+          "gold": "2026-10-31",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-11-03",
+          "gold": "2026-11-03",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Fracture of radius ($52.5)",
+          "gold": "Fracture of radius",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 133450.0,
+          "gold": 133450,
+          "ok": true
+        }
+      },
+      "ocr_ms": 814,
+      "soap_ms": 5,
+      "rules_ms": 5
+    },
+    {
+      "claim_id": "CLM018",
+      "plan": "SENIOR",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 24000,
+      "pred_payable": 24000,
+      "abs_error": 0,
+      "fraud_flags": [],
+      "clauses": [
+        "4.3",
+        "5.1",
+        "6.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Lalitha Joshi",
+          "gold": "Lalitha Joshi",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-11-19",
+          "gold": "2026-11-19",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-11-20",
+          "gold": "2026-11-20",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Cataract",
+          "gold": "Cataract",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 110300.0,
+          "gold": 110300,
+          "ok": true
+        }
+      },
+      "ocr_ms": 1043,
+      "soap_ms": 5,
+      "rules_ms": 6
+    },
+    {
+      "claim_id": "CLM019",
+      "plan": "FAMILY",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 33522,
+      "pred_payable": 33523,
+      "abs_error": 1,
+      "fraud_flags": [],
+      "clauses": [
+        "4.1",
+        "4.2",
+        "5.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Anita Joshi",
+          "gold": "Anita Joshi",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-11-15",
+          "gold": "2026-11-15",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-11-17",
+          "gold": "2026-11-17",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Pneumonia (j18.3)",
+          "gold": "Pneumonia",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 45150.0,
+          "gold": 45150,
+          "ok": true
+        }
+      },
+      "ocr_ms": 1720,
+      "soap_ms": 6,
+      "rules_ms": 5
+    },
+    {
+      "claim_id": "CLM020",
+      "plan": "FAMILY",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 35000,
+      "pred_payable": 35000,
+      "abs_error": 0,
+      "fraud_flags": [],
+      "clauses": [
+        "4.3",
+        "5.1"
+      ],
+      "claim_type": "inpatient",
+      "rules_version": "2026-v1",
+      "fields": {
+        "patient_name": {
+          "pred": "Naveen Das",
+          "gold": "Naveen Das",
+          "ok": true
+        },
+        "admission_date": {
+          "pred": "2026-11-02",
+          "gold": "2026-11-02",
+          "ok": true
+        },
+        "discharge_date": {
+          "pred": "2026-11-03",
+          "gold": "2026-11-03",
+          "ok": true
+        },
+        "diagnosis": {
+          "pred": "Cataract",
+          "gold": "Cataract",
+          "ok": true
+        },
+        "total_billed": {
+          "pred": 97000.0,
+          "gold": 97000,
+          "ok": true
+        }
+      },
+      "ocr_ms": 1493,
+      "soap_ms": 5,
+      "rules_ms": 5
+    }
+  ],
+  "m7_results": [
+    {
+      "case_id": "M7-01",
+      "title": "Day-care cataract (2027-v2, Senior, network=true)",
+      "expected_version": "2027-v2",
+      "pred_version": "2026-v1",
+      "expected_claim_type": "daycare",
+      "pred_claim_type": "inpatient",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 24000,
+      "pred_payable": 24000,
+      "abs_error": 0,
+      "latency_ms": 0.25,
+      "passed": false
+    },
+    {
+      "case_id": "M7-02",
+      "title": "Same-day lithotripsy (2027-v2, Smart age 45, network=true)",
+      "expected_version": "2027-v2",
+      "pred_version": "2026-v1",
+      "expected_claim_type": "daycare",
+      "pred_claim_type": "inpatient",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 49000,
+      "pred_payable": 26500,
+      "abs_error": 22500,
+      "latency_ms": 0.28,
+      "passed": false
+    },
+    {
+      "case_id": "M7-03",
+      "title": "Non-network inpatient Senior (brief example: 20%+15% capped at 30%)",
+      "expected_version": "2027-v2",
+      "pred_version": "2026-v1",
+      "expected_claim_type": "inpatient",
+      "pred_claim_type": "inpatient",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 35000,
+      "pred_payable": 40000,
+      "abs_error": 5000,
+      "latency_ms": 0.37,
+      "passed": false
+    },
+    {
+      "case_id": "M7-04",
+      "title": "Non-network inpatient Smart age 65 (10%+15% = 25%)",
+      "expected_version": "2027-v2",
+      "pred_version": "2026-v1",
+      "expected_claim_type": "inpatient",
+      "pred_claim_type": "inpatient",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 45000,
+      "pred_payable": 54000,
+      "abs_error": 9000,
+      "latency_ms": 0.27,
+      "passed": false
+    },
+    {
+      "case_id": "M7-05",
+      "title": "Day-care AND non-network combined (chemotherapy, Family plan)",
+      "expected_version": "2027-v2",
+      "pred_version": "2026-v1",
+      "expected_claim_type": "daycare",
+      "pred_claim_type": "inpatient",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 51000,
+      "pred_payable": 52000,
+      "abs_error": 1000,
+      "latency_ms": 0.15,
+      "passed": false
+    },
+    {
+      "case_id": "M7-06",
+      "title": "Pre-cutoff boundary (2026-12-31, Senior, network=false -> 2026-v1)",
+      "expected_version": "2026-v1",
+      "pred_version": "2026-v1",
+      "expected_claim_type": "inpatient",
+      "pred_claim_type": "inpatient",
+      "expected_decision": "partial",
+      "pred_decision": "partial",
+      "expected_payable": 24000,
+      "pred_payable": 24000,
+      "abs_error": 0,
+      "latency_ms": 0.16,
+      "passed": true
+    }
+  ]
+}
